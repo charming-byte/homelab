@@ -21,6 +21,9 @@ spec:
             k8s:io.kubernetes.pod.namespace: sandbox
             app.kubernetes.io/name: hermes
             app.kubernetes.io/controller: hermes
+        - matchLabels:
+            app.kubernetes.io/name: firecrawl
+            app.kubernetes.io/controller: worker
       toPorts:
         - ports:
             - port: "3002"
@@ -39,6 +42,14 @@ spec:
           rules:
             dns:
               - matchPattern: "*"
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: firecrawl
+            app.kubernetes.io/controller: firecrawl
+      toPorts:
+        - ports:
+            - port: "3002"
+              protocol: TCP
     - toEndpoints:
         - matchLabels:
             app.kubernetes.io/name: firecrawl

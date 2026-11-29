@@ -115,6 +115,8 @@ spec:
             command: ["node", "--max-old-space-size=384", "dist/src/services/queue-worker.js"]
             env:
               <<: *env
+              # The worker liveness endpoint checks that the API is reachable through this host.
+              FIRECRAWL_APP_HOST: firecrawl.ai.svc.cluster.local
               FLY_PROCESS_GROUP: worker
               WORKER_PORT: 3005
             envFrom: *envFrom
