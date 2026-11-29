@@ -1,8 +1,14 @@
+#!/usr/bin/env -S just --justfile
+# topf also runs this file as its secrets provider (see `secretsProvider` in topf.yaml).
+
 set quiet
 set shell := ['bash', '-euo', 'pipefail', '-c']
 set script-interpreter := ['bash', '-euo', 'pipefail']
 set default-list
 set default-script
+
+op_vault := 'Homelab'
+talos_secrets_item := 'talos'
 
 [doc('Apply Talos config to all nodes (shows a diff and asks first)')]
 [group('talos')]
@@ -19,6 +25,13 @@ apply-node node mode='auto':
 [group('talos')]
 diff:
     topf apply --dry-run
+
+[confirm("This creates a new Talos secrets bundle in 1Password for a NEW cluster — continue? [y/N]")]
+[doc('Generate a Talos secrets bundle and store it in 1Password (new clusters only)')]
+[group('talos')]
+gen-secrets:
+    talosctl gen secrets --talos-version "$(yq -er '.talosVersion' topf.yaml)" --output-file - \
+        | just talos secrets put "$(yq -er '.clusterName' topf.yaml)"
 
 [doc('List all nodes and their current state')]
 [group('talos')]
@@ -65,3 +78,26 @@ upgrade:
 [group('talos')]
 upgrade-node node:
     topf upgrade --nodes-filter "^{{ node }}$"
+
+# topf secrets provider (https://postfinance.github.io/topf/main/providers/#secrets-provider).
+# topf runs `./mod.just secrets get <cluster>` and `./mod.just secrets put <cluster>`.
+# "get" never prints empty output. Empty output tells topf to generate a new bundle,
+# which would replace the identity of the running cluster. A missing document or an
+# op error therefore stops topf.
+[arg('action', pattern='get|put')]
+[private]
+secrets action cluster:
+    if [[ "{{ action }}" == "get" ]]; then
+        bundle="$(op document get "{{ talos_secrets_item }}" --vault "{{ op_vault }}")"
+        if [[ -z "$bundle" ]]; then
+            echo "1Password document '{{ talos_secrets_item }}' in vault '{{ op_vault }}' is empty" >&2
+            exit 1
+        fi
+        printf '%s\n' "$bundle"
+    else
+        if op item get "{{ talos_secrets_item }}" --vault "{{ op_vault }}" >/dev/null 2>&1; then
+            echo "1Password item '{{ talos_secrets_item }}' in vault '{{ op_vault }}' exists; refusing to overwrite the Talos secrets bundle" >&2
+            exit 1
+        fi
+        op document create - --vault "{{ op_vault }}" --title "{{ talos_secrets_item }}" --file-name "talsecret.yaml" >/dev/null
+    fi

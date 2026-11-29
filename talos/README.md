@@ -18,20 +18,35 @@ both versions.
 
 ## Directory layout
 
-| Path                  | Content                                                              |
-| --------------------- | -------------------------------------------------------------------- |
-| `topf.yaml`           | Nodes, Talos and Kubernetes versions, values for the patch templates |
-| `talsecret.sops.yaml` | Cluster secrets bundle, encrypted with SOPS                          |
-| `patches/`            | Machine configuration patches ([README](patches/README.md))          |
-| `schematics/`         | Image Factory schematic for each node                                |
-| `mod.just`            | Recipes for the `just talos` module                                  |
-| `rendered/`           | Rendered machine configurations (generated, ignored by Git)          |
-| `clusterconfig/`      | `talosconfig` for `talosctl` (generated, ignored by Git)             |
+| Path             | Content                                                              |
+| ---------------- | -------------------------------------------------------------------- |
+| `topf.yaml`      | Nodes, Talos and Kubernetes versions, values for the patch templates |
+| `patches/`       | Machine configuration patches ([README](patches/README.md))          |
+| `schematics/`    | Image Factory schematic for each node                                |
+| `mod.just`       | Recipes for the `just talos` module and the topf secrets provider    |
+| `rendered/`      | Rendered machine configurations (generated, ignored by Git)          |
+| `clusterconfig/` | `talosconfig` for `talosctl` (generated, ignored by Git)             |
 
 The files in `rendered/` and `clusterconfig/` contain secrets. Do not commit them.
 
-The secrets bundle defines the identity of the cluster. Keep `talsecret.sops.yaml`
-and the age key safe. Do not generate a new secrets bundle for this cluster.
+## Secrets bundle
+
+The secrets bundle defines the identity of the cluster. The bundle is the 1Password
+document `talos` in the vault `Homelab`. This repository holds no copy of it.
+
+`mod.just` is also the topf secrets provider. topf runs
+`./mod.just secrets get <cluster>`, and the private `secrets` recipe calls
+`op document get talos --vault Homelab`. If the document is missing or `op` is not
+signed in, the provider fails and topf stops. The provider never returns empty
+output, because empty output makes topf generate a new bundle. A new bundle would
+replace the identity of the running cluster.
+
+topf resolves `./mod.just` against the working directory. The `just talos`
+recipes run in `talos/`. If you run `topf` directly, run it from `talos/`.
+
+Do not generate a new secrets bundle for this cluster. For a new cluster, run
+`just talos gen-secrets`. The recipe stores a new bundle in 1Password and refuses
+to overwrite an existing `talos` item.
 
 ## Installation images
 
@@ -45,7 +60,7 @@ not wipe the disk.
 Run all commands from the repository root. The commands need the following:
 
 - The tools that mise installs.
-- The age key in `age.key`. mise sets `SOPS_AGE_KEY_FILE` to this file.
+- The 1Password CLI (`op`), signed in to the account with the `Homelab` vault.
 - For commands that connect to the nodes: `talos/clusterconfig/talosconfig`. mise
   sets `TALOSCONFIG` to this file.
 
@@ -53,19 +68,20 @@ Run all commands from the repository root. The commands need the following:
 
 The recipes select a node by its hostname, for example `node01`.
 
-| Recipe                                | Action                                                         |
-| ------------------------------------- | -------------------------------------------------------------- |
-| `just talos render`                   | Render the machine configurations to `talos/rendered/`.        |
-| `just talos diff`                     | Show pending configuration changes. Does not change the nodes. |
-| `just talos apply`                    | Apply the configuration to all nodes.                          |
-| `just talos apply-node <node> [mode]` | Apply the configuration to one node.                           |
-| `just talos upgrade`                  | Upgrade Talos on all nodes, one node at a time.                |
-| `just talos upgrade-node <node>`      | Upgrade Talos on one node.                                     |
-| `just talos upgrade-k8s`              | Upgrade Kubernetes with `talosctl`.                            |
-| `just talos nodes`                    | List all nodes and their current state.                        |
-| `just talos reboot-node <node>`       | Reboot one node.                                               |
-| `just talos reset-node <node>`        | Reset one node to maintenance mode. **Destructive.**           |
-| `just talos reset`                    | Reset all nodes to maintenance mode. **Destructive.**          |
+| Recipe                                | Action                                                          |
+| ------------------------------------- | --------------------------------------------------------------- |
+| `just talos render`                   | Render the machine configurations to `talos/rendered/`.         |
+| `just talos diff`                     | Show pending configuration changes. Does not change the nodes.  |
+| `just talos apply`                    | Apply the configuration to all nodes.                           |
+| `just talos apply-node <node> [mode]` | Apply the configuration to one node.                            |
+| `just talos upgrade`                  | Upgrade Talos on all nodes, one node at a time.                 |
+| `just talos upgrade-node <node>`      | Upgrade Talos on one node.                                      |
+| `just talos upgrade-k8s`              | Upgrade Kubernetes with `talosctl`.                             |
+| `just talos nodes`                    | List all nodes and their current state.                         |
+| `just talos gen-secrets`              | Store a new secrets bundle in 1Password. **New clusters only.** |
+| `just talos reboot-node <node>`       | Reboot one node.                                                |
+| `just talos reset-node <node>`        | Reset one node to maintenance mode. **Destructive.**            |
+| `just talos reset`                    | Reset all nodes to maintenance mode. **Destructive.**           |
 
 The apply and upgrade recipes show the changes and ask for confirmation first.
 `apply-node` accepts these modes: `auto` (default), `reboot`, `no-reboot`, `staged`

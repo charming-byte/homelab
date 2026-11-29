@@ -7,7 +7,8 @@ talosVersion: v1.14.7
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
 kubernetesVersion: v1.37.2
 
-secretsPath: talsecret.sops.yaml
+# topf resolves this path against the working directory, so run topf from talos/.
+secretsProvider: ./mod.just
 patchesDir: patches
 
 data:

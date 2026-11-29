@@ -16,13 +16,12 @@ talos: talos-secret talos-apply talos-talosconfig talos-kubeconfig
 apps: apps-ready apps-namespaces apps-secrets apps-crds apps-helm
     just log info "Cluster is bootstrapped — Flux will start syncing the Git repository"
 
-# Preserve the existing cluster identity during migration from talhelper.
+# Preserve the existing cluster identity: never let topf generate a new secrets bundle.
 [private]
-[working-directory('../talos')]
 talos-secret:
-    just log info "Checking existing secrets bundle" stage "{{ recipe_name() }}"
-    if [[ ! -s talsecret.sops.yaml ]]; then
-        just log fatal "Existing talsecret.sops.yaml is required; restore the cluster secrets before bootstrapping"
+    just log info "Checking Talos secrets bundle in 1Password" stage "{{ recipe_name() }}"
+    if ! just talos secrets get "$(yq -er '.clusterName' ../talos/topf.yaml)" >/dev/null; then
+        just log fatal "Talos secrets bundle not found in 1Password; sign in with op or restore the document"
     fi
 
 [private]
@@ -83,19 +82,13 @@ apps-namespaces:
 [private]
 apps-secrets:
     just log info "Applying secrets for apps" stage "{{ recipe_name() }}"
-    for secret in \
-        "{{ source_directory() }}/github-deploy-key.sops.yaml" \
-        "{{ source_directory() }}/sops-age.sops.yaml" \
-        "{{ kubernetes_dir }}/components/common/sops/cluster-secrets.sops.yaml"
-    do
-        name="$(basename "$secret" .sops.yaml)"
-        if sops decrypt "$secret" \
-                | kubectl --namespace flux-system apply --server-side --filename - &>/dev/null; then
-            just log info "Secret applied" resource "$name"
-        else
-            just log fatal "Failed to apply secret" resource "$name"
-        fi
-    done
+    if kustomize build "{{ source_directory() }}/kustomize/personal" \
+            | just template - \
+            | kubectl apply --server-side --force-conflicts --filename - &>/dev/null; then
+        just log info "Secrets applied" resource "kustomize/personal"
+    else
+        just log fatal "Failed to apply secrets" resource "kustomize/personal"
+    fi
 
 # Nodes register as Ready=False until the CNI is healthy; accept ready clusters too.
 [private]
