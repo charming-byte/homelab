@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: ghcr.io/raydak-labs/configarr
-              tag: 1.39@sha256:48893921c607e96e40310d3ced50a92584667a84595dc9b782f523d46267f2e7
+              tag: 1.41@sha256:c9f60aa4f50298bb0510b1f8d821c991a3156bc34750eb56fe29f975fa8abce8
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
