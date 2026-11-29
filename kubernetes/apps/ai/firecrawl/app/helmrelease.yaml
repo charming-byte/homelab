@@ -32,8 +32,8 @@ spec:
                 PLAYWRIGHT_MICROSERVICE_URL: http://firecrawl-playwright.ai.svc.cluster.local:3000/scrape
                 REDIS_RATE_LIMIT_URL: &redis redis://dragonfly.dbms.svc.cluster.local:6379/2
                 REDIS_URL: *redis
-                SEARXNG_ENDPOINT: http://searxng.self-hosted.svc.cluster.local:8080
-                SEARXNG_ENGINES: duckduckgo,brave,google cse,google,wikipedia
+                SEARXNG_ENDPOINT: http://searxng-throttle.self-hosted.svc.cluster.local:8080
+                SEARXNG_ENGINES: bing,yahoo,mwmbl,arxiv,crossref,stackoverflow,github
                 TZ: Europe/Berlin
                 USE_DB_AUTHENTICATION: "false"
               FLY_PROCESS_GROUP: app

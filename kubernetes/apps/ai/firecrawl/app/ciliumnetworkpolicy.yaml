@@ -94,6 +94,7 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: self-hosted
             app.kubernetes.io/name: searxng
+            app.kubernetes.io/controller: throttle
       toPorts:
         - ports:
             - port: "8080"
