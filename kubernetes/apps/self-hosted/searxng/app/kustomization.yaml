@@ -10,6 +10,10 @@ configMapGenerator:
   - name: searxng-configmap
     files:
       - ./resources/limiter.toml
+      - ./resources/nginx.conf
       - ./resources/settings.yml
+    options:
+      annotations:
+        kustomize.toolkit.fluxcd.io/substitute: disabled
 generatorOptions:
   disableNameSuffixHash: true
