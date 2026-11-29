@@ -51,7 +51,7 @@ spec:
                 spec:
                   failureThreshold: 3
                   httpGet:
-                    path: /v0/health/liveness
+                    path: /health/liveness
                     port: *port
                   initialDelaySeconds: 30
                   periodSeconds: 30
@@ -62,7 +62,7 @@ spec:
                 spec:
                   failureThreshold: 3
                   httpGet:
-                    path: /v0/health/readiness
+                    path: /health/readiness
                     port: *port
                   initialDelaySeconds: 30
                   periodSeconds: 30
@@ -128,38 +128,6 @@ spec:
                   httpGet:
                     path: /liveness
                     port: 3005
-                  initialDelaySeconds: 30
-                  periodSeconds: 30
-                  timeoutSeconds: 5
-            resources:
-              limits:
-                memory: 640Mi
-              requests:
-                cpu: 50m
-                memory: 640Mi
-            securityContext: *securityContext
-      extract-worker:
-        annotations:
-          reloader.stakater.com/auto: "true"
-        pod: *sandboxPod
-        containers:
-          app:
-            command: ["node", "--max-old-space-size=384", "dist/src/services/extract-worker.js"]
-            env:
-              <<: *env
-              FLY_PROCESS_GROUP: extract-worker
-              EXTRACT_WORKER_PORT: 3004
-            envFrom: *envFrom
-            image: *image
-            probes:
-              liveness:
-                custom: true
-                enabled: true
-                spec:
-                  failureThreshold: 3
-                  httpGet:
-                    path: /liveness
-                    port: 3004
                   initialDelaySeconds: 30
                   periodSeconds: 30
                   timeoutSeconds: 5

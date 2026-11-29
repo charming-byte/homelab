@@ -11,7 +11,7 @@ spec:
     matchExpressions:
       - key: app.kubernetes.io/controller
         operator: In
-        values: ["firecrawl", "worker", "extract-worker", "nuq-worker"]
+        values: ["firecrawl", "worker", "nuq-worker"]
   ingress:
     - fromEndpoints:
         - matchLabels:
