@@ -8,7 +8,7 @@ server:
   public_instance: false
 
 search:
-  autocomplete: duckduckgo
+  autocomplete: google
   favicon_resolver: duckduckgo
   languages:
     - all
@@ -43,6 +43,20 @@ enabled_plugins:
   - Self Informations
   - Tracker URL remover
   - Unit converter plugin
+
+engines:
+  - name: bing
+    disabled: false
+  - name: yahoo
+    disabled: false
+  - name: duckduckgo
+    disabled: true
+  - name: duckduckgo images
+    disabled: true
+  - name: duckduckgo videos
+    disabled: true
+  - name: duckduckgo news
+    disabled: true
 
 hostnames:
   high_priority:
