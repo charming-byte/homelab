@@ -1,0 +1,59 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: crowdsec
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: crowdsec
+  install:
+    disableSchemaValidation: true # the chart schema rejects the kubernetes acquisition source
+  interval: 1h
+  upgrade:
+    disableSchemaValidation: true
+  values:
+    container_runtime: containerd # the default (docker) mounts /var/lib/docker/containers into the agent
+    image:
+      repository: mirror.gcr.io/crowdsecurity/crowdsec
+    lapi:
+      env:
+        - name: USE_WAL
+          value: "true"
+        - name: ENROLL_INSTANCE_NAME
+          value: homelab
+      envFrom:
+        - secretRef:
+            name: &secret crowdsec-secret
+      metrics:
+        serviceMonitor:
+          enabled: true
+      persistentVolume:
+        config:
+          storageClassName: local-hostpath
+        data:
+          storageClassName: local-hostpath
+      podAnnotations:
+        secret.reloader.stakater.com/reload: *secret
+    agent:
+      isDeployment: true
+      hostVarLog: false
+      serviceAccountName: crowdsec-agent
+      additionalAcquisition:
+        - source: kubernetes
+          namespace: network
+          selector: gateway.envoyproxy.io/owning-gateway-name=envoy-external
+          labels:
+            type: envoy
+        - source: kubernetes
+          namespace: security
+          selector: app.kubernetes.io/name=authentik,app.kubernetes.io/component=server
+          labels:
+            type: authentik
+      env:
+        - name: COLLECTIONS
+          value: crowdsecurity/plex yanis-kouidri/envoy firix/authentik
+      metrics:
+        serviceMonitor:
+          enabled: true
