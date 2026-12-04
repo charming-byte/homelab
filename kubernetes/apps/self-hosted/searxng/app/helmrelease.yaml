@@ -21,7 +21,7 @@ spec:
           main:
             image:
               repository: ghcr.io/searxng/searxng
-              tag: 2026.11.29-8fb6347d1@sha256:46d79bd8e66f5084662827e03f732353a5ac80f5d9ee000158d64338efab3ad2
+              tag: 2026.12.4-e734a72f5@sha256:a20a461d9fc6b6ac3715291d8aa2b180ba0ce479a0663cbe068a5ee95e77f7b9
             env:
               SEARXNG_BASE_URL: https://search.${SECRET_DOMAIN}
               SEARXNG_PORT: &port 8080
