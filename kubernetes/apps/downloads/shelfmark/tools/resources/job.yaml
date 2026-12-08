@@ -43,7 +43,7 @@ spec:
             requests: { cpu: 50m, memory: 64Mi }
             limits: { memory: 256Mi }
         - name: merge
-          image: ghcr.io/djdembeck/m4b-merge:v2.4.1@sha256:5a2370f197ca256bcfdb88a0899b98258e429c5d822f3654807f49e26a9ae268
+          image: ghcr.io/djdembeck/m4b-merge:v2.4.2@sha256:66178fefcb4540c9bd18f544481e0a21d0fa4154456c3ae0f617354173d0aad1
           command: ["/bin/sh", "-c"]
           args:
             - |
