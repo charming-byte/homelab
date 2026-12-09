@@ -41,15 +41,18 @@ They get their values from `topf.yaml`.
 The pod subnet is `10.42.0.0/16` and the service subnet is `10.43.0.0/16`. Cilium
 is the CNI and replaces kube-proxy. For this reason, `10-cluster.yaml` removes
 Flannel and `00-cluster.yaml.tpl` disables kube-proxy. `00-cluster.yaml.tpl` also
-disables the CoreDNS of Talos, because CoreDNS is managed in the cluster.
+disables the CoreDNS of Talos, because the cluster runs its own CoreDNS deployment.
 
-On node02, `00-cluster.yaml.tpl` removes the control-plane taint, so that workloads
-can run on node02. The same patch removes the `PodSecurity` admission
-configuration of Talos. etcd serves metrics on port 2381 on all addresses. The
-controller manager and the scheduler bind to all addresses.
+On node02, `00-cluster.yaml.tpl` makes these changes:
 
-`10-talos-api-access.yaml` gives the `os:admin` role for the Talos API to these
-namespaces: `dbms`, `actions-runner-system`, `system-upgrade` and `network`.
+- It removes the control-plane taint, so that workloads can run on node02.
+- It removes the `PodSecurity` admission configuration of Talos.
+- It sets etcd to serve metrics on port 2381 on all addresses.
+- It binds the controller manager and the scheduler to all addresses.
+
+`10-talos-api-access.yaml` gives the `os:operator` role for the Talos API to the
+`actions-runner-system` namespace. The GitHub Actions runner uses this access to
+pull images onto the nodes.
 
 ## Network
 

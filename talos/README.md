@@ -1,7 +1,8 @@
 # Talos configuration
 
-This directory contains the Talos Linux configuration for the cluster. topf renders
-the machine configuration for each node and applies it to the nodes.
+This directory contains the Talos Linux configuration for the cluster.
+[topf](https://github.com/postfinance/topf) renders the machine configuration for
+each node and applies it to the nodes.
 
 ## Cluster
 
@@ -42,7 +43,7 @@ output, because empty output makes topf generate a new bundle. A new bundle woul
 replace the identity of the running cluster.
 
 topf resolves `./mod.just` against the working directory. The `just talos`
-recipes run in `talos/`. If you run `topf` directly, run it from `talos/`.
+recipes run topf in `talos/`. If you run `topf` directly, run it from `talos/`.
 
 Do not generate a new secrets bundle for this cluster. For a new cluster, run
 `just talos gen-secrets`. The recipe stores a new bundle in 1Password and refuses
@@ -57,9 +58,9 @@ not wipe the disk.
 
 ## Prerequisites
 
-Run all commands from the repository root. The commands need the following:
+Run the `just` commands from the repository root. The commands need the following:
 
-- The tools that mise installs.
+- The tools in `.mise/config.toml`. To install them, run `mise install`.
 - The 1Password CLI (`op`), signed in to the account with the `Homelab` vault.
 - For commands that connect to the nodes: `talos/clusterconfig/talosconfig`. mise
   sets `TALOSCONFIG` to this file.
@@ -71,7 +72,7 @@ The recipes select a node by its hostname, for example `node01`.
 | Recipe                                | Action                                                          |
 | ------------------------------------- | --------------------------------------------------------------- |
 | `just talos render`                   | Render the machine configurations to `talos/rendered/`.         |
-| `just talos diff`                     | Show pending configuration changes. Does not change the nodes.  |
+| `just talos diff`                     | Show pending configuration changes. The nodes do not change.    |
 | `just talos apply`                    | Apply the configuration to all nodes.                           |
 | `just talos apply-node <node> [mode]` | Apply the configuration to one node.                            |
 | `just talos upgrade`                  | Upgrade Talos on all nodes, one node at a time.                 |
@@ -88,5 +89,6 @@ The apply and upgrade recipes show the changes and ask for confirmation first.
 and `try`.
 
 `just bootstrap talos` creates the cluster from nodes in maintenance mode. This
-recipe applies the configuration, bootstraps etcd and writes
-`talos/clusterconfig/talosconfig` and `kubeconfig`.
+recipe applies the configuration, bootstraps etcd and writes two files:
+`talos/clusterconfig/talosconfig` and `kubeconfig` in the repository root (see
+[`bootstrap/README.md`](../bootstrap/README.md)).

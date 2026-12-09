@@ -24,16 +24,28 @@ Kubernetes cluster stats:
 </div>
 <br>
 
-👋 Welcome to my Home Operations repository. This monorepo contains my home infrastructure and Kubernetes cluster configuration. It follows Infrastructure as Code (IaC) and GitOps principles, leveraging tools such as [Kubernetes](https://kubernetes.io/), [Flux](https://github.com/fluxcd/flux2), [Renovate](https://github.com/renovatebot/renovate), and [GitHub Actions](https://github.com/features/actions).
+This repository contains the configuration of my homelab Kubernetes cluster. The cluster runs [Talos Linux](https://talos.dev). [Flux](https://github.com/fluxcd/flux2) applies the state of this repository to the cluster. [Renovate](https://github.com/renovatebot/renovate) and [GitHub Actions](https://github.com/features/actions) keep the versions up to date and check the changes.
+
+---
+
+### 📁 Repository layout
+
+| Path          | Content                                                                        |
+| ------------- | ------------------------------------------------------------------------------ |
+| `talos/`      | Talos Linux configuration of the nodes ([README](talos/README.md))             |
+| `bootstrap/`  | Recipes that create the cluster from new nodes ([README](bootstrap/README.md)) |
+| `kubernetes/` | Kubernetes manifests that Flux applies to the cluster                          |
+
+To create the cluster, start with [`bootstrap/README.md`](bootstrap/README.md).
 
 ---
 
 ### 🤝 Thanks
 
-Thanks to everyone who contributes their time and expertise to the [Home Operations](https://discord.gg/home-operations) Discord community. Much of the inspiration for my cluster comes from community members who have shared their setups under the [k8s-at-home](https://github.com/topics/k8s-at-home) GitHub topic. For additional inspiration and practical deployment examples, the [Kubesearch](http://kubesearch.dev) tool is well worth exploring.
+Thanks to the [Home Operations](https://discord.gg/home-operations) Discord community. Much of the inspiration for my cluster comes from community members who share their setups under the [k8s-at-home](https://github.com/topics/k8s-at-home) GitHub topic. [Kubesearch](http://kubesearch.dev) shows deployment examples from these repositories.
 
 ---
 
 ### 🔏 License
 
-See [LICENSE](https://github.com/charming-byte/homelab/blob/main/LICENSE)
+See [LICENSE](LICENSE).
