@@ -26,4 +26,4 @@ metadata:
   name: homelab-runner
 spec:
   roles:
-    - os:admin
+    - os:operator
