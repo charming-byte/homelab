@@ -29,7 +29,7 @@ spec:
               - --extensions
             image:
               repository: registry.k8s.io/agent-sandbox/agent-sandbox-controller
-              tag: v1.0.13@sha256:28496b7eae1e878f19e66e268906da2b1d029701ef684ac3bd6514f124a3715d
+              tag: v1.0.14@sha256:31d7b52e203f7ee833e7d0050e2ba3a97be88c980387f7128c831798eb0a38d3
             probes:
               liveness:
                 custom: true
