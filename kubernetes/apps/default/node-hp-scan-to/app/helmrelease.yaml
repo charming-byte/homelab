@@ -23,6 +23,7 @@ spec:
               TZ: Europe/Berlin
               DIR: /scan
               LABEL: Paperless
+              MODE: Gray
               PAPERLESS_POST_DOCUMENT_URL: http://paperless-ngx.self-hosted.svc.cluster.local:8000/api/documents/post_document/
               PATTERN: '"scan"_yyyy-mm-dd_HH-MM-ss'
               PGID: 1000
