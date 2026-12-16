@@ -43,7 +43,7 @@ spec:
                   name: "{{ .Release.Name }}-secret"
             image: &image
               repository: ghcr.io/firecrawl/firecrawl
-              tag: 2.11.948@sha256:16fe513de78a4a42158ac2163ce8530db6015d0b60dcdb1852e9ff39a7a2cb68
+              tag: 2.11.967@sha256:5719120ef1f486313c604509d670a59897ce813232084520f6da96ed70c8c714
             probes:
               liveness:
                 custom: true
