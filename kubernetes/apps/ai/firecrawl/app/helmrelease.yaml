@@ -297,7 +297,7 @@ spec:
               RABBITMQ_DEFAULT_USER: firecrawl
             image:
               repository: docker.io/library/rabbitmq
-              tag: 4.4.1-alpine@sha256:c92b338bd0ca80a8a8af2544fbeeeea09cf250bfc7c572b1d4e50b71c5b2c285
+              tag: 4.4.2-alpine@sha256:43337eefeadfb4e41a3ca19fc469f0bc93db4c318438767eea89c427c1bea657
             resources:
               limits:
                 memory: 512Mi
