@@ -236,6 +236,7 @@ def build_id_maps():
             "get_library_media_info",
             section_id=section["section_id"],
             length=10000,
+            refresh="true",
         )
         for movie in info.get("data", []):
             rating_key = movie.get("rating_key")
