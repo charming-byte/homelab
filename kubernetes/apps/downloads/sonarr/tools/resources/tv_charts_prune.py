@@ -208,12 +208,21 @@ def build_tvdb_map():
             "get_library_media_info",
             section_id=section["section_id"],
             length=10000,
+            refresh="true",
         )
         for show in info.get("data", []):
             rating_key = show.get("rating_key")
             if not rating_key:
                 continue
-            meta = tautulli("get_metadata", rating_key=rating_key) or {}
+            try:
+                meta = tautulli("get_metadata", rating_key=rating_key) or {}
+            except urllib.error.HTTPError as exc:
+                # Tautulli answers a stale rating_key (Plex re-scanned/moved the
+                # item) with a bare HTTP error instead of its usual JSON error
+                # envelope - one dangling entry must not abort the whole run.
+                log.warning("plex show %r (rating_key %s): metadata lookup failed (%s)",
+                            show.get("title"), rating_key, exc)
+                continue
             for guid in meta.get("guids", []):
                 if guid.startswith("tvdb://"):
                     tvdb_id = guid.removeprefix("tvdb://").split("?")[0]
