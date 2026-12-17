@@ -54,6 +54,7 @@ spec:
             resources:
               limits:
                 memory: 14Gi
+                squat.ai/dri: "1"
               requests:
                 cpu: 100m
                 memory: 512Mi
@@ -101,11 +102,6 @@ spec:
         type: nfs
       tmp:
         type: emptyDir
-      dri:
-        type: hostPath
-        hostPath: /dev/dri
-        globalMounts:
-          - path: /dev/dri
     route:
       app:
         annotations:
