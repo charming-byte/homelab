@@ -33,7 +33,7 @@ releases:
     needs: ["kube-system/spegel"]
 
   - name: external-secrets
-    namespace: kube-system
+    namespace: external-secrets
     chart: oci://ghcr.io/external-secrets/charts/external-secrets
     version: 2.15.0
     values: ["./templates/values.yaml.gotmpl"]
@@ -63,7 +63,7 @@ releases:
         events:
           - postsync
         showlogs: true
-    needs: ["kube-system/external-secrets"]
+    needs: ["external-secrets/external-secrets"]
 
   - name: flux-operator
     namespace: flux-system

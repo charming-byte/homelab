@@ -8,7 +8,6 @@ components:
 resources:
   - ./cilium/ks.yaml
   - ./coredns/ks.yaml
-  - ./external-secrets/ks.yaml
   - ./generic-device-plugin/ks.yaml
   - ./metrics-server/ks.yaml
   - ./namespace.yaml
