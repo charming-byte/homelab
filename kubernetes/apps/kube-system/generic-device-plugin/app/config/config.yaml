@@ -1,5 +1,10 @@
 ---
 devices:
+  - name: dri
+    groups:
+      - count: 10
+        paths:
+          - path: /dev/dri/renderD128
   - name: tun
     groups:
       - count: 1000
