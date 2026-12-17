@@ -2,12 +2,12 @@
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.config.k8s.io/kustomization_v1beta1.json
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace: default
+namespace: home-automation
 components:
   - ../../components/common
 resources:
-  - ./mosquitto/ks.yaml
-  - ./node-hp-scan-to/ks.yaml
-  - ./namespace.yaml
-  - ./zigbee2mqtt/ks.yaml
   - ./home-assistant/ks.yaml
+  - ./mosquitto/ks.yaml
+  - ./namespace.yaml
+  - ./node-hp-scan-to/ks.yaml
+  - ./zigbee2mqtt/ks.yaml

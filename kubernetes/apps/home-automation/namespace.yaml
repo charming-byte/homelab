@@ -6,5 +6,5 @@ metadata:
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
   labels:
-    kubernetes.io/metadata.name: default
-  name: default
+    kubernetes.io/metadata.name: home-automation
+  name: home-automation
