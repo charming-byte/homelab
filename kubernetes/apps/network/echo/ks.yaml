@@ -6,7 +6,7 @@ metadata:
   name: echo
 spec:
   interval: 1h
-  path: ./kubernetes/apps/default/echo/app
+  path: ./kubernetes/apps/network/echo/app
   postBuild:
     substituteFrom:
       - kind: Secret
@@ -16,5 +16,5 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  targetNamespace: default
+  targetNamespace: network
   wait: false
