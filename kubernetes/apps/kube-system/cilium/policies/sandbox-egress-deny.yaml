@@ -62,6 +62,7 @@ spec:
               values:
                 - actions-runner-system
                 - agent-sandbox-system
+                - backup
                 - cert-manager
                 - flux-system
                 - openebs-system
