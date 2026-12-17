@@ -3,7 +3,7 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: onepassword-connect
+  name: 1password-connect
 spec:
   chartRef:
     kind: OCIRepository
@@ -11,7 +11,7 @@ spec:
   interval: 30m
   values:
     controllers:
-      onepassword-connect:
+      1password-connect:
         annotations:
           reloader.stakater.com/auto: "true"
         containers:
