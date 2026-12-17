@@ -15,6 +15,9 @@ spec:
         repository: ghcr.io/external-secrets/external-secrets
       serviceMonitor:
         enabled: true
+    crds:
+      annotations:
+        helm.sh/resource-policy: keep
     grafanaDashboard:
       enabled: true
     image:
