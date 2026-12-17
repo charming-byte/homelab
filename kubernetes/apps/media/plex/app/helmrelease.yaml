@@ -102,6 +102,10 @@ spec:
         type: nfs
       tmp:
         type: emptyDir
+      transcode:
+        type: emptyDir
+        globalMounts:
+          - path: /transcode
     route:
       app:
         annotations:
