@@ -9,8 +9,8 @@ spec:
     labels:
       app.kubernetes.io/name: homepage
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 30m
   path: ./kubernetes/apps/self-hosted/homepage/app
   postBuild:

@@ -12,8 +12,8 @@ spec:
   dependsOn:
     - name: openebs
       namespace: openebs-system
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: authentik
       namespace: security
   interval: 1h

@@ -14,8 +14,8 @@ spec:
       namespace: dbms
     - name: dragonfly-cluster
       namespace: dbms
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/ai/firecrawl/app
   postBuild:

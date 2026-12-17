@@ -52,10 +52,10 @@ repository anonymously over HTTPS, so the cluster needs no deploy key.
 
 The `apps` stage applies these Secrets:
 
-| Secret                           | Source in 1Password                                                                          | Used by                    |
-| -------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------- |
-| `kube-system/onepassword-secret` | Item `onepassword`, fields `OP_CREDENTIALS_JSON`, `OP_CONNECT_TOKEN`                         | 1Password Connect          |
-| `network/cluster-secrets`        | Item `cluster-secrets`, fields `SECRET_DOMAIN`, `S3_BACKUP_ENDPOINT`, `CLOUDFLARE_TUNNEL_ID` | Flux variable substitution |
+| Secret                                | Source in 1Password                                                                          | Used by                    |
+| ------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------- |
+| `external-secrets/onepassword-secret` | Item `onepassword`, fields `OP_CREDENTIALS_JSON`, `OP_CONNECT_TOKEN`                         | 1Password Connect          |
+| `network/cluster-secrets`             | Item `cluster-secrets`, fields `SECRET_DOMAIN`, `S3_BACKUP_ENDPOINT`, `CLOUDFLARE_TUNNEL_ID` | Flux variable substitution |
 
 [`kustomize/personal/`](kustomize/personal/) holds one directory for each namespace.
 Each directory holds a `secret.yaml` with `op://` references. The `kustomization.yaml`
@@ -80,3 +80,5 @@ credentials. 1Password Connect cannot recreate `onepassword-secret`, because
 1Password Connect reads its credentials from this Secret. For this reason,
 `onepassword-secret` and the namespaces carry
 `kustomize.toolkit.fluxcd.io/prune: disabled`, so that Flux never deletes them.
+The ExternalSecret creates `onepassword-secret` with `creationPolicy: Orphan`, so that
+Kubernetes does not delete the Secret together with the ExternalSecret.

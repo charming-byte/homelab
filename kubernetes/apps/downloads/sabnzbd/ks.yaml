@@ -13,8 +13,8 @@ spec:
     - ../../../../components/ext-auth
     - ../../../../components/nfs-scaler
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: openebs
       namespace: openebs-system
     - name: authentik

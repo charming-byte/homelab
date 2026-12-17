@@ -12,6 +12,5 @@ resources:
   - ./metrics-server/ks.yaml
   - ./namespace.yaml
   - ./node-feature-discovery/ks.yaml
-  - ./onepassword/ks.yaml
   - ./reloader/ks.yaml
   - ./spegel/ks.yaml

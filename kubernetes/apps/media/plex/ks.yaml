@@ -37,8 +37,8 @@ spec:
   dependsOn:
     - name: openebs
       namespace: openebs-system
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/media/plex/tools
   postBuild:

@@ -10,8 +10,8 @@ spec:
     labels:
       app.kubernetes.io/name: *app
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/default/node-hp-scan-to/app
   postBuild:

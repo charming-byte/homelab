@@ -10,8 +10,8 @@ spec:
     labels:
       app.kubernetes.io/name: configarr-sonarr
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: openebs
       namespace: openebs-system
   interval: 1h
@@ -35,8 +35,8 @@ spec:
     labels:
       app.kubernetes.io/name: configarr-radarr
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: openebs
       namespace: openebs-system
   interval: 1h

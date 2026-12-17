@@ -14,8 +14,8 @@ spec:
   dependsOn:
     - name: openebs
       namespace: openebs-system
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: keda
       namespace: observability
   interval: 1h
@@ -47,8 +47,8 @@ spec:
   dependsOn:
     - name: shelfmark
       namespace: downloads
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/downloads/shelfmark/tools
   postBuild:

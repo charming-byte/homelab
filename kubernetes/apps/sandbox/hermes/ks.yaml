@@ -18,8 +18,8 @@ spec:
       namespace: kube-system
     - name: litellm
       namespace: ai
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: openebs
       namespace: openebs-system
   interval: 1h

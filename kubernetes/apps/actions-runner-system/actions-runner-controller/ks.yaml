@@ -25,8 +25,8 @@ spec:
     - name: actions-runner-controller
     - name: openebs
       namespace: openebs-system
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/actions-runner-system/actions-runner-controller/runners
   prune: true

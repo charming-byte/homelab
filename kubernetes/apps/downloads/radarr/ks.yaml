@@ -14,8 +14,8 @@ spec:
       namespace: openebs-system
     - name: cloudnative-pg-cluster
       namespace: dbms
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: authentik
       namespace: security
     - name: keda
@@ -49,8 +49,8 @@ spec:
     labels:
       app.kubernetes.io/name: radarr-tools
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/downloads/radarr/tools
   postBuild:

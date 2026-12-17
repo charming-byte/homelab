@@ -39,8 +39,8 @@ releases:
     values: ["./templates/values.yaml.gotmpl"]
     needs: ["cert-manager/cert-manager"]
 
-  - name: onepassword
-    namespace: kube-system
+  - name: 1password-connect
+    namespace: external-secrets
     chart: oci://ghcr.io/bjw-s-labs/helm/app-template
     version: 5.4.0
     values: ["./templates/values.yaml.gotmpl"]
@@ -59,7 +59,7 @@ releases:
           - apply
           - --server-side
           - --field-manager=kustomize-controller
-          - --filename=../../kubernetes/apps/kube-system/onepassword/app/clustersecretstore.yaml
+          - --filename=../../kubernetes/apps/external-secrets/1password-connect/app/clustersecretstore.yaml
         events:
           - postsync
         showlogs: true

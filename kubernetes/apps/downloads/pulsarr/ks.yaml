@@ -16,8 +16,8 @@ spec:
       namespace: openebs-system
     - name: cloudnative-pg-cluster
       namespace: dbms
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: authentik
       namespace: security
   interval: 1h

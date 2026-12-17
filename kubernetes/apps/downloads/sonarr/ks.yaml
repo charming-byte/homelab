@@ -19,8 +19,8 @@ spec:
       namespace: dbms
     - name: keda
       namespace: observability
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
     - name: authentik
       namespace: security
   interval: 1h
@@ -52,8 +52,8 @@ spec:
     labels:
       app.kubernetes.io/name: sonarr-tools
   dependsOn:
-    - name: onepassword-connect
-      namespace: kube-system
+    - name: 1password-connect
+      namespace: external-secrets
   interval: 1h
   path: ./kubernetes/apps/downloads/sonarr/tools
   postBuild:
