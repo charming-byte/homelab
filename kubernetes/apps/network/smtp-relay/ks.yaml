@@ -6,7 +6,7 @@ metadata:
   name: smtp-relay
 spec:
   interval: 1h
-  path: ./kubernetes/apps/default/smtp-relay/app
+  path: ./kubernetes/apps/network/smtp-relay/app
   postBuild:
     substituteFrom:
       - kind: Secret
@@ -16,5 +16,5 @@ spec:
     kind: GitRepository
     name: flux-system
     namespace: flux-system
-  targetNamespace: default
+  targetNamespace: network
   wait: false
