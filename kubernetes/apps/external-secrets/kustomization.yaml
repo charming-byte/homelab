@@ -8,3 +8,4 @@ components:
 resources:
   - ./external-secrets/ks.yaml
   - ./namespace.yaml
+  - ./onepassword-connect/ks.yaml
