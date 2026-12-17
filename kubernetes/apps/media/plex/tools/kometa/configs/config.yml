@@ -22,7 +22,7 @@ libraries:
       - default: genre
         template_variables: &genre-posters
           file_poster_Action: /config/posters/genre/Action.jpg
-          file_poster_Adventure: /config/posters/genre/Adventure.jpg
+          file_poster_Abenteuer: /config/posters/genre/Adventure.jpg
           file_poster_Animation: /config/posters/genre/Animation.jpg
           file_poster_Anime: /config/posters/genre/Anime.jpg
           file_poster_Biopic: /config/posters/genre/Biopic.jpg
@@ -57,6 +57,10 @@ libraries:
       collection_mode: hide
     operations:
       assets_for_all: true
+      delete_collections:
+        managed: true
+        configured: false
+        less: 1
 
   Serien:
     collection_files:
@@ -83,6 +87,10 @@ libraries:
       collection_mode: hide
     operations:
       assets_for_all: true
+      delete_collections:
+        managed: true
+        configured: false
+        less: 1
 
 settings:
   cache: true
