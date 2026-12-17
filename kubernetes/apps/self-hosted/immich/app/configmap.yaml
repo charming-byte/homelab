@@ -4,13 +4,8 @@ kind: ConfigMap
 metadata:
   name: immich-configmap
 data:
-  # URLS
-  IMMICH_SERVER_URL: http://immich-server.self-hosted.svc.cluster.local:2283
-  IMMICH_MACHINE_LEARNING_URL: http://immich-machine-learning.self-hosted.svc.cluster.local:3003
-  PUBLIC_IMMICH_SERVER_URL: https://photos.${SECRET_DOMAIN}
   # SETTINGS
   IMMICH_LOG_LEVEL: log
-  UPLOAD_LOCATION: /usr/src/app/upload
   # REDIS
   REDIS_HOSTNAME: dragonfly.dbms.svc.cluster.local
   REDIS_DBINDEX: "1"

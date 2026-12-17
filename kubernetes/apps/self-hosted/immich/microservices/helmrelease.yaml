@@ -24,6 +24,8 @@ spec:
             env:
               TZ: Europe/Berlin
               IMMICH_WORKERS_EXCLUDE: api
+              IMMICH_CONFIG_FILE: /etc/immich/config.json
+              IMMICH_TELEMETRY_INCLUDE: all
             envFrom:
               - configMapRef:
                   name: immich-configmap
@@ -35,6 +37,7 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 4Gi
+                squat.ai/dri: "1"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -46,15 +49,35 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        controller: immich-microservices
+        ports:
+          metrics:
+            port: 8082
+    serviceMonitor:
+      app:
+        service:
+          identifier: app
+        endpoints:
+          - port: metrics
+            scheme: http
+            path: /metrics
+            interval: 1m
+            scrapeTimeout: 10s
     persistence:
-      dri:
-        type: hostPath
-        hostPath: /dev/dri
-        globalMounts:
-          - path: /dev/dri
       library:
         type: nfs
         server: nas.internal
         path: /photos
         globalMounts:
           - path: /usr/src/app/upload
+      immich-config:
+        type: secret
+        name: immich-secret
+        items:
+          - key: config.json
+            path: config.json
+        globalMounts:
+          - path: /etc/immich
+            readOnly: true

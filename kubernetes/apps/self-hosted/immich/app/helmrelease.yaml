@@ -52,8 +52,7 @@ spec:
               TZ: Europe/Berlin
               IMMICH_CONFIG_FILE: /etc/immich/config.json
               IMMICH_WORKERS_INCLUDE: api
-              IMMICH_METRICS_INCLUDE: all
-              IMMICH_HELMET_FILE: true
+              IMMICH_TELEMETRY_INCLUDE: all
             envFrom:
               - configMapRef:
                   name: immich-configmap
@@ -65,7 +64,7 @@ spec:
                 custom: true
                 spec:
                   httpGet:
-                    path: /server-info/ping
+                    path: /api/server/ping
                     port: &port 2283
                   initialDelaySeconds: 0
                   periodSeconds: 10
@@ -110,6 +109,16 @@ spec:
             port: *port
           metrics:
             port: 8081
+    serviceMonitor:
+      app:
+        service:
+          identifier: app
+        endpoints:
+          - port: metrics
+            scheme: http
+            path: /metrics
+            interval: 1m
+            scrapeTimeout: 10s
     route:
       app:
         annotations:

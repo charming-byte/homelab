@@ -25,11 +25,6 @@ spec:
             env:
               TZ: Europe/Berlin
               MPLCONFIGDIR: /cache/matplotlib
-            envFrom:
-              - configMapRef:
-                  name: immich-configmap
-              - secretRef:
-                  name: immich-secret
             probes:
               liveness: &probes
                 enabled: true
@@ -51,6 +46,7 @@ spec:
                 memory: 250Mi
               limits:
                 memory: 6Gi
+                squat.ai/dri: "1"
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -68,24 +64,20 @@ spec:
           http:
             port: *port
     persistence:
-      dri:
-        type: hostPath
-        hostPath: /dev/dri
-        globalMounts:
-          - path: /dev/dri
-      library:
-        type: nfs
-        server: nas.internal
-        path: /photos
-        globalMounts:
-          - path: /usr/src/app/upload
+      cache:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        size: 10Gi
+        storageClass: local-hostpath
+        advancedMounts:
+          immich-machine-learning:
+            app:
+              - path: /cache
       tmpfs:
         type: emptyDir
         advancedMounts:
           immich-machine-learning:
             app:
-              - path: /cache
-                subPath: cache
               - path: /.cache
                 subPath: dotCache
               - path: /tmp
