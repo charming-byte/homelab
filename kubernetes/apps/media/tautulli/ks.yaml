@@ -10,7 +10,7 @@ spec:
     - ../../../../components/ext-auth
   dependsOn:
     - name: authentik
-      namespace: security
+      namespace: identity
     - name: openebs
       namespace: openebs-system
     - name: 1password-connect

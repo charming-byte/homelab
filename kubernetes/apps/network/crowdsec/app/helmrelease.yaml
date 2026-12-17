@@ -47,7 +47,7 @@ spec:
           labels:
             type: envoy
         - source: kubernetes
-          namespace: security
+          namespace: identity
           selector: app.kubernetes.io/name=authentik,app.kubernetes.io/component=server
           labels:
             type: authentik

@@ -17,7 +17,7 @@ spec:
     - name: 1password-connect
       namespace: external-secrets
     - name: authentik
-      namespace: security
+      namespace: identity
     - name: keda
       namespace: observability
   interval: 1h

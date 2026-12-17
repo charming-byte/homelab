@@ -13,7 +13,7 @@ spec:
     - name: agent-sandbox
       namespace: agent-sandbox-system
     - name: authentik
-      namespace: security
+      namespace: identity
     - name: cilium-policies
       namespace: kube-system
     - name: litellm

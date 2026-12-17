@@ -6,5 +6,5 @@ metadata:
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
   labels:
-    kubernetes.io/metadata.name: security
-  name: security
+    kubernetes.io/metadata.name: identity
+  name: identity

@@ -22,7 +22,7 @@ spec:
     - name: 1password-connect
       namespace: external-secrets
     - name: authentik
-      namespace: security
+      namespace: identity
   interval: 1h
   path: ./kubernetes/apps/downloads/sonarr/app
   postBuild:

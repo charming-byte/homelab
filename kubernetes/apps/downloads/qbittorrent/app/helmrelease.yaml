@@ -178,7 +178,7 @@ spec:
                   value: /outpost.goauthentik.io
             backendRefs:
               - name: ak-outpost-authentik-embedded-outpost
-                namespace: security
+                namespace: identity
                 port: 9000
     persistence:
       config:
