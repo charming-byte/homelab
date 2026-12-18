@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       initContainers:
         - name: init-home
-          image: docker.io/nousresearch/hermes-agent:v1.0.6@sha256:31757ca295c4f050a47c2712bf9f2dcb5bc5d0ce3478c9709aa730d81388638b
+          image: docker.io/nousresearch/hermes-agent:v1.0.7@sha256:23c880e74ba785f7a6a39455a712bf2a1d4c798d63aa29034919a1464383c68f
           command: ["mkdir", "-p", "/pvc/home"]
           resources:
             limits:
@@ -50,7 +50,7 @@ spec:
             - name: tmp
               mountPath: /tmp
         - name: init-config
-          image: docker.io/nousresearch/hermes-agent:v1.0.6@sha256:31757ca295c4f050a47c2712bf9f2dcb5bc5d0ce3478c9709aa730d81388638b
+          image: docker.io/nousresearch/hermes-agent:v1.0.7@sha256:23c880e74ba785f7a6a39455a712bf2a1d4c798d63aa29034919a1464383c68f
           command: ["/bin/sh", "-c"]
           # stage2-hook skips both steps for non-root starts (unconditional s6-setuidgid)
           args:
@@ -86,7 +86,7 @@ spec:
       containers:
         # One container: Unix sockets in HERMES_HOME do not work across Kata's per-container virtiofs mounts
         - name: app
-          image: docker.io/nousresearch/hermes-agent:v1.0.6@sha256:31757ca295c4f050a47c2712bf9f2dcb5bc5d0ce3478c9709aa730d81388638b
+          image: docker.io/nousresearch/hermes-agent:v1.0.7@sha256:23c880e74ba785f7a6a39455a712bf2a1d4c798d63aa29034919a1464383c68f
           command: ["/bin/sh", "-c"]
           args:
             - |
