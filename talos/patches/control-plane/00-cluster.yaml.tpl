@@ -24,6 +24,10 @@ certExtraSANs:
   - "{{ .Data.vip }}"
 extraArgs:
   enable-aggregator-routing: "true"
+resources:
+  requests:
+    cpu: 200m
+    memory: 3Gi
 ---
 apiVersion: v1alpha1
 kind: KubeControllerManagerConfig
