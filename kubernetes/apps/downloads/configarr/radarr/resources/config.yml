@@ -24,7 +24,10 @@ radarr:
       - template: bf3cc2e99ad9a804a9b0d0e538e1fbba
         source: TRASH
 
+    quality_profiles:
+      - name: "[German] HD Bluray + WEB"
+        min_format_score: 10000
+
     renameQualityProfiles:
       - from: "[German] HD Bluray + WEB"
         to: "German"
-
