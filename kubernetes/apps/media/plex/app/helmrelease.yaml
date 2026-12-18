@@ -78,13 +78,6 @@ spec:
         size: 50G
         storageClass: local-hostpath
         type: persistentVolumeClaim
-      media:
-        globalMounts:
-          - path: /media
-            readOnly: true
-        path: /media
-        server: nas.internal
-        type: nfs
       media3:
         globalMounts:
           - path: /media3
