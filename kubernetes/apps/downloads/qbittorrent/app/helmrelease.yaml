@@ -55,7 +55,10 @@ spec:
                 protocol: TCP
             restartPolicy: Always
             resources:
+              requests:
+                memory: 256Mi
               limits:
+                memory: 1Gi
                 squat.ai/tun: "1"
             probes:
               startup:
@@ -128,7 +131,7 @@ spec:
             resources:
               requests:
                 cpu: 100m
-                memory: 128Mi
+                memory: 640Mi
               limits:
                 memory: 2Gi
     defaultPodOptions:

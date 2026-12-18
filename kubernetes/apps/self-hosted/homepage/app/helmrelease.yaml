@@ -44,7 +44,7 @@ spec:
                 memory: 756Mi
               requests:
                 cpu: 15m
-                memory: 128Mi
+                memory: 256Mi
         replicas: 1
         strategy: RollingUpdate
         pod:

@@ -72,6 +72,9 @@ spec:
         enabled: true
         storageClass: local-hostpath
         size: 50Gi
+      resources:
+        requests:
+          memory: 256Mi
 
     backend:
       replicas: 0

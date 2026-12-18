@@ -42,10 +42,10 @@ spec:
               readiness: *probes
             resources:
               limits:
-                memory: 2Gi
+                memory: 3Gi
               requests:
                 cpu: 10m
-                memory: 128Mi
+                memory: 256Mi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:

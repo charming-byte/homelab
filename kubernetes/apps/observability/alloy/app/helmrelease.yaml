@@ -25,6 +25,9 @@ spec:
         create: false
         name: alloy-configmap
         key: config.alloy
+      resources:
+        requests:
+          memory: 256Mi
     controller:
       podAnnotations:
         configmap.reloader.stakater.com/reload: alloy-configmap

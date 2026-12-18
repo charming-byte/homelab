@@ -36,6 +36,9 @@ spec:
           storageClassName: local-hostpath
       podAnnotations:
         secret.reloader.stakater.com/reload: *secret
+      resources:
+        requests:
+          memory: 256Mi
     agent:
       isDeployment: true
       hostVarLog: false
@@ -57,3 +60,6 @@ spec:
       metrics:
         serviceMonitor:
           enabled: true
+      resources:
+        requests:
+          memory: 128Mi

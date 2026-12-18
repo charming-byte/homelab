@@ -47,7 +47,7 @@ spec:
           memory: 1024Mi
         requests:
           cpu: 50m
-          memory: 128Mi
+          memory: 448Mi
       route:
         main:
           annotations:

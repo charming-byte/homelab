@@ -24,3 +24,7 @@ spec:
         enabled: true
         serviceMonitor:
           enabled: true
+    resources:
+      operator:
+        requests:
+          memory: 288Mi

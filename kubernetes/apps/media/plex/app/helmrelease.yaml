@@ -57,7 +57,7 @@ spec:
                 squat.ai/dri: "1"
               requests:
                 cpu: 100m
-                memory: 512Mi
+                memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:

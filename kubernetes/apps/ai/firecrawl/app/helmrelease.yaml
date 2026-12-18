@@ -70,10 +70,10 @@ spec:
             # requests == limits so the scheduler never overcommits a node with firecrawl
             resources:
               limits:
-                memory: 1Gi
+                memory: 512Mi
               requests:
                 cpu: 100m
-                memory: 1Gi
+                memory: 512Mi
             securityContext: &securityContext
               allowPrivilegeEscalation: false
               capabilities:
@@ -135,10 +135,10 @@ spec:
                   timeoutSeconds: 5
             resources:
               limits:
-                memory: 640Mi
+                memory: 384Mi
               requests:
                 cpu: 50m
-                memory: 640Mi
+                memory: 384Mi
             securityContext: *securityContext
       nuq-worker:
         annotations:
@@ -167,10 +167,10 @@ spec:
                   timeoutSeconds: 5
             resources:
               limits:
-                memory: 1Gi
+                memory: 256Mi
               requests:
                 cpu: 50m
-                memory: 1Gi
+                memory: 256Mi
             securityContext: *securityContext
       nuq-prefetch-worker:
         annotations:
@@ -203,10 +203,10 @@ spec:
                   timeoutSeconds: 5
             resources:
               limits:
-                memory: 384Mi
+                memory: 192Mi
               requests:
                 cpu: 50m
-                memory: 384Mi
+                memory: 192Mi
             securityContext: *securityContext
       nuq-reconciler:
         annotations:
@@ -239,10 +239,10 @@ spec:
                   timeoutSeconds: 5
             resources:
               limits:
-                memory: 384Mi
+                memory: 256Mi
               requests:
                 cpu: 50m
-                memory: 384Mi
+                memory: 256Mi
             securityContext: *securityContext
       playwright:
         annotations:
@@ -275,10 +275,10 @@ spec:
               readiness: *playwrightProbes
             resources:
               limits:
-                memory: 1536Mi
+                memory: 1Gi
               requests:
                 cpu: 200m
-                memory: 1536Mi
+                memory: 1Gi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:
@@ -300,10 +300,10 @@ spec:
               tag: 4.4.2-alpine@sha256:43337eefeadfb4e41a3ca19fc469f0bc93db4c318438767eea89c427c1bea657
             resources:
               limits:
-                memory: 512Mi
+                memory: 256Mi
               requests:
                 cpu: 50m
-                memory: 512Mi
+                memory: 256Mi
             securityContext:
               allowPrivilegeEscalation: false
               capabilities:

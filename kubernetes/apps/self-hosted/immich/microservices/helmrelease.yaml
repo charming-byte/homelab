@@ -34,7 +34,7 @@ spec:
             resources:
               requests:
                 cpu: 10m
-                memory: 512Mi
+                memory: 640Mi
               limits:
                 memory: 4Gi
                 squat.ai/dri: "1"

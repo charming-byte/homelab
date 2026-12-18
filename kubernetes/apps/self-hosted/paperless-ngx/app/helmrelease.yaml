@@ -64,7 +64,7 @@ spec:
                 memory: 2Gi
               requests:
                 cpu: 25m
-                memory: 128Mi
+                memory: 768Mi
             image:
               repository: ghcr.io/paperless-ngx/paperless-ngx
               tag: 3.6.1@sha256:8e9c6b70613bedf4c5c9cfaf651a75707261c8d6e83f43efbe7e21bd207e6056
@@ -80,6 +80,11 @@ spec:
               pullPolicy: IfNotPresent
             ports:
               - containerPort: 9998
+            resources:
+              requests:
+                memory: 384Mi
+              limits:
+                memory: 1536Mi
           gotenberg:
             image:
               repository: gotenberg/gotenberg
@@ -90,6 +95,11 @@ spec:
               - "--chromium-allow-list=file:///tmp/.*"
             ports:
               - containerPort: 3000
+            resources:
+              requests:
+                memory: 64Mi
+              limits:
+                memory: 1Gi
         initContainers:
           init-db:
             envFrom: *envFrom

@@ -80,6 +80,11 @@ spec:
                   periodSeconds: 10
                   timeoutSeconds: 1
               readiness: *probes
+            resources:
+              requests:
+                memory: 256Mi
+              limits:
+                memory: 1Gi
         initContainers:
           init-hass-config:
             image:
