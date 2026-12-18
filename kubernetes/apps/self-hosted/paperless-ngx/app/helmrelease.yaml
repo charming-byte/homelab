@@ -135,8 +135,8 @@ spec:
               # used for restore
               #- path: /paperless/restore
               #  subPath: restore
-        path: /paperless
-        server: nas.internal
+        path: /mnt/user/documents
+        server: 192.168.178.140
         type: nfs
       data:
         accessMode: ReadWriteOnce
