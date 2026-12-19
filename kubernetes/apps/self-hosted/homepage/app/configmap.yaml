@@ -158,17 +158,6 @@ data:
             icon: si-tp-link
             description: Managed network switch
     - Storage:
-        - OpenMediaVault:
-            href: http://nas.internal
-            description: Raspberry Pi network storage
-            icon: openmediavault.png
-            widget:
-              type: openmediavault
-              url: http://nas.internal
-              username: {{HOMEPAGE_VAR_NAS_USERNAME}}
-              password: {{HOMEPAGE_VAR_NAS_PASSWORD}}
-              method: smart.getListBg
-              fields: ["passed", "failed"]
         - Unraid:
             description: NAS and storage management
             href: http://192.168.178.140
