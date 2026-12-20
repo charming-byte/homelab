@@ -178,10 +178,9 @@ spec:
           home-assistant:
             app:
               - path: /config/backups
-                subPath: backups
         enabled: true
-        path: /home-assistant
-        server: nas.internal
+        path: /mnt/user/backups/home-assistant
+        server: 192.168.178.140
         type: nfs
       app:
         storageClass: local-hostpath
