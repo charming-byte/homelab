@@ -78,20 +78,24 @@ spec:
         globalMounts:
           - path: /resticprofile/profiles.yaml
             subPath: profiles.yaml
-      nas:
+      photos:
         type: nfs
-        server: nas.internal
-        path: /nas
+        server: 192.168.178.140
+        path: /mnt/user/photos
         globalMounts:
-          - path: /nas/home-assistant
-            subPath: home-assistant
           - path: /nas/photos
-            subPath: photos
-          - path: /nas/paperless
-            subPath: paperless
-          - path: /nas/backups/postgres
-            subPath: backups/postgres
-          - path: /nas/backups/tautulli
-            subPath: backups/tautulli
-          - path: /nas/backups/hermes
-            subPath: backups/hermes
+            readOnly: true
+      documents:
+        type: nfs
+        server: 192.168.178.140
+        path: /mnt/user/documents
+        globalMounts:
+          - path: /nas/documents
+            readOnly: true
+      backups:
+        type: nfs
+        server: 192.168.178.140
+        path: /mnt/user/backups
+        globalMounts:
+          - path: /nas/backups
+            readOnly: true
