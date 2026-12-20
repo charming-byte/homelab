@@ -119,9 +119,8 @@ spec:
       backups:
         globalMounts:
           - path: /config/backups
-            subPath: backups/tautulli
-        path: /nas
-        server: nas.internal
+        path: /mnt/user/backups/tautulli
+        server: 192.168.178.140
         type: nfs
       config:
         existingClaim: "{{ .Release.Name }}"

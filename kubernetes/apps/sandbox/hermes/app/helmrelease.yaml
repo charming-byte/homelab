@@ -87,7 +87,6 @@ spec:
           backup:
             app:
               - path: /backups
-                subPath: backups/hermes
         existingClaim: hermes-backup
       data:
         accessMode: ReadWriteOnce

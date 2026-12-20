@@ -13,8 +13,8 @@ spec:
     name: hermes-backup
     namespace: sandbox
   nfs:
-    path: /nas
-    server: nas.internal
+    path: /mnt/user/backups/hermes
+    server: 192.168.178.140
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
 ---

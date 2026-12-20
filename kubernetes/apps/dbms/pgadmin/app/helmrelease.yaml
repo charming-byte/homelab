@@ -115,9 +115,8 @@ spec:
         enabled: true
         globalMounts:
           - path: /pgadmin4/backups
-            subPath: backups/postgres
-        path: /nas
-        server: nas.internal
+        path: /mnt/user/backups/postgres
+        server: 192.168.178.140
         type: nfs
       oauth:
         enabled: true
