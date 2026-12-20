@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/charming-byte/node-hp-scan-to
-              tag: envy-local@sha256:567fa255ee690ff1c1a545f56b533e32b72a704d644d278d3482fa52c9662da4
+              tag: envy-local@sha256:2860f521da6deacb951167f4cccfa5995ed9d5c5b9ba3a78be2a811fc91b7d6a
             env:
               TZ: Europe/Berlin
               DIR: /scan
