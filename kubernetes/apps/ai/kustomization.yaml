@@ -9,3 +9,4 @@ resources:
   - ./firecrawl/ks.yaml
   - ./litellm/ks.yaml
   - ./namespace.yaml
+  - ./operator-bot/ks.yaml
