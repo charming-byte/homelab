@@ -26,7 +26,7 @@ spec:
                   name: "{{ .Release.Name }}-secret"
             image:
               repository: ghcr.io/charming-byte/operator-bot
-              tag: latest@sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
+              tag: latest@sha256:eb1e099b808a5a3d4a6d98a7350a3a5e046b8611d78cb7de9859b1b9ff624248
             probes:
               liveness:
                 custom: true
