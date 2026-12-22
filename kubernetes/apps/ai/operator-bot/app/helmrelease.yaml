@@ -20,13 +20,15 @@ spec:
         containers:
           app:
             env:
+              LITELLM_BASE_URL: http://litellm.ai.svc.cluster.local
+              SEERR_URL: https://requests.${SECRET_DOMAIN}
               TZ: Europe/Berlin
-            envFrom:
+            envFrom: &envFrom
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
             image:
               repository: ghcr.io/charming-byte/operator-bot
-              tag: latest@sha256:eb1e099b808a5a3d4a6d98a7350a3a5e046b8611d78cb7de9859b1b9ff624248
+              tag: latest@sha256:f52fcfe334740c42cef8a8fefec1d7cf34ba9253f4d8f44ae62709966f478694
             probes:
               liveness:
                 custom: true
@@ -61,6 +63,12 @@ spec:
               capabilities:
                 drop: ["ALL"]
               readOnlyRootFilesystem: true
+        initContainers:
+          init-db:
+            envFrom: *envFrom
+            image:
+              repository: ghcr.io/home-operations/postgres-init
+              tag: 19.0.0@sha256:b49e2f1f373d932ab41614633ac89fa506e5d21bb13cc18d9c96ca026e51f502
     defaultPodOptions:
       securityContext:
         fsGroup: 1000

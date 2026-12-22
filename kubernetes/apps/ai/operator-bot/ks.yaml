@@ -12,6 +12,10 @@ spec:
   dependsOn:
     - name: authentik
       namespace: identity
+    - name: cloudnative-pg-cluster
+      namespace: dbms
+    - name: litellm
+      namespace: ai
     - name: cilium-policies
       namespace: kube-system
     - name: 1password-connect
