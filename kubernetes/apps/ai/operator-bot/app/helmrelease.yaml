@@ -21,14 +21,16 @@ spec:
           app:
             env:
               LITELLM_BASE_URL: http://litellm.ai.svc.cluster.local
+              PLEX_URL: http://plex.media.svc.cluster.local:32400
               SEERR_URL: https://requests.${SECRET_DOMAIN}
+              TAUTULLI_URL: http://tautulli.media.svc.cluster.local
               TZ: Europe/Berlin
             envFrom: &envFrom
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
             image:
               repository: ghcr.io/charming-byte/operator-bot
-              tag: latest@sha256:f52fcfe334740c42cef8a8fefec1d7cf34ba9253f4d8f44ae62709966f478694
+              tag: latest@sha256:6e5c27009d4506a80cfd0917ea983e07308519ac92ab33c42613caedc37c0d45
             probes:
               liveness:
                 custom: true
