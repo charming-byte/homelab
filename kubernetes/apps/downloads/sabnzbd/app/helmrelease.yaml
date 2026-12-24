@@ -25,6 +25,7 @@ spec:
                 sabnzbd.default.svc.cluster.local,
                 sabnzbd.${SECRET_DOMAIN}
               SABNZBD__PORT: 8080
+              SABNZBD__VERIFY_XFF_HEADER: "1"
               TZ: Europe/Berlin
             image:
               repository: ghcr.io/home-operations/sabnzbd
