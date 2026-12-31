@@ -46,7 +46,13 @@ enabled_plugins:
 
 engines:
   - name: bing
-    disabled: false
+    disabled: true
+  - name: bing images
+    disabled: true
+  - name: bing news
+    disabled: true
+  - name: bing videos
+    disabled: true
   - name: yahoo
     disabled: false
   - name: duckduckgo
