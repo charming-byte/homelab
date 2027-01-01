@@ -14,7 +14,7 @@ spec:
       backup:
         type: cronjob
         cronjob:
-          schedule: 0 0 * * 1
+          schedule: 0 3 * * *
           timeZone: Europe/Berlin
           backoffLimit: 0
           concurrencyPolicy: Forbid
