@@ -49,10 +49,6 @@ spec:
   dependsOn:
     - name: immich-server
       namespace: *namespace
-    - name: keda
-      namespace: observability
-  components:
-    - ../../../../components/nfs-scaler
   path: ./kubernetes/apps/self-hosted/immich/machine-learning
   prune: true
   sourceRef:
