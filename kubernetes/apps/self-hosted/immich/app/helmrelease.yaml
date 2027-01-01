@@ -148,6 +148,12 @@ spec:
         path: /mnt/user/photos
         globalMounts:
           - path: /usr/src/app/upload
+      cache:
+        type: emptyDir
+        advancedMounts:
+          immich:
+            app:
+              - path: /cache
       immich-config:
         enabled: true
         type: secret

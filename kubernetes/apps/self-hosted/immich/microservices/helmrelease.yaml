@@ -72,6 +72,13 @@ spec:
         path: /mnt/user/photos
         globalMounts:
           - path: /usr/src/app/upload
+      cache:
+        type: persistentVolumeClaim
+        accessMode: ReadWriteOnce
+        size: 5Gi
+        storageClass: local-hostpath
+        globalMounts:
+          - path: /cache
       immich-config:
         type: secret
         name: immich-secret
