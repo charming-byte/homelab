@@ -118,5 +118,5 @@ metrics:
         max: 9999
         min: 1
     name: cluster_alert_count
-    query: alertmanager_alerts{state="active"} - 1
+    query: sum(alertmanager_alerts{state="active"}) - count(ALERTS{alertname=~"Watchdog|InfoInhibitor",alertstate="firing"})
     title: Alerts
